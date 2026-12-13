@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1769e0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="今日兼职">
+<link rel="manifest" href="manifest.webmanifest">
+<title>今日兼职</title>
+<style>
+:root{--blue:#1769e0;--ink:#182338;--muted:#788397;--bg:#f4f7fb;--line:#e8edf5;--green:#15976b;--orange:#ed8738}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;min-height:100vh;padding-bottom:82px}
+.top{background:linear-gradient(135deg,#1769e0,#4597ff);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 20px;border-radius:0 0 22px 22px}
+.brand{font-size:25px;font-weight:850;letter-spacing:.3px}.slogan{font-size:13px;opacity:.9;margin-top:5px}
+.search{display:flex;gap:8px;background:#fff;border-radius:13px;padding:0 12px;margin-top:17px;align-items:center;color:#77849a}
+.search input{border:0;outline:0;padding:13px 0;min-width:0;flex:1;color:var(--ink)}
+.content{padding:16px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted);font-size:12px}.section{font-size:17px;font-weight:800;margin:18px 0 11px}
+.chips{display:flex;gap:8px;overflow:auto;padding:3px 0 8px;scrollbar-width:none}.chip{border:1px solid var(--line);background:#fff;color:#58657a;padding:8px 13px;border-radius:99px;white-space:nowrap;font-size:12px}.chip.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}.quick button{border:0;background:#eaf2ff;border-radius:13px;padding:12px 4px;color:#275a9e;font-size:12px}.quick b{display:block;font-size:22px;margin-bottom:5px}
+.ad{border:1px solid #f1dfbd;background:#fff8eb;color:#765526;padding:12px;border-radius:12px;font-size:12px;margin:12px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;margin:10px 0;box-shadow:0 2px 8px #162b4d08}
+.title{font-size:16px;font-weight:800}.pay{font-size:14px;color:var(--orange);font-weight:800;white-space:nowrap}.meta{font-size:12px;color:var(--muted);margin-top:7px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tag{background:#edf4ff;color:#3971b9;border-radius:6px;padding:5px 8px;font-size:11px}
+.btn{border:0;background:var(--blue);color:white;border-radius:11px;padding:11px 15px;font-weight:700}.btn.light{background:#edf4ff;color:var(--blue)}.btn.danger{background:#fff0f0;color:#c43d3d}.btn.small{padding:8px 11px;font-size:12px}.btn:disabled{opacity:.45}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:760px;margin:auto;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}
+.nav button{border:0;background:none;color:#8994a5;font-size:11px;min-width:54px}.nav button strong{display:block;font-size:20px;margin-bottom:2px}.nav button.active{color:var(--blue);font-weight:800}
+.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;margin:12px 0}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;background:#f9fbfe;padding:12px;color:var(--ink);outline-color:#9dc3ff}
+label{display:block;font-size:12px;font-weight:700;color:#536076;margin:12px 0 6px}
+textarea{min-height:88px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.status{font-size:11px;border-radius:99px;padding:5px 9px;background:#fff3dc;color:#a86b12;white-space:nowrap}.status.ok{background:#e6f7f0;color:#12845d}.status.no{background:#ffeded;color:#bd4040}
+.tabs{display:flex;gap:7px;overflow:auto;margin:12px 0}.tabs button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 10px;font-size:12px;white-space:nowrap}.tabs button.active{background:#eaf2ff;color:var(--blue);border-color:#c9ddff}
+.empty{text-align:center;color:#929daf;padding:32px 12px;font-size:13px}
+.smallnote{font-size:11px;color:#8b96a8;line-height:1.6}
+.hidden{display:none!important}.back{border:0;background:none;color:var(--blue);padding:4px 0 12px}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f5f8fd;border-radius:11px;padding:12px}.stat b{display:block;font-size:22px;color:var(--blue)}.stat span{font-size:11px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#202a3a;color:white;padding:10px 15px;border-radius:99px;font-size:12px;z-index:20;max-width:90%;text-align:center}
+@media(min-width:600px){.content{padding:22px}.quick{gap:14px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="row"><div><div class="brand">今日兼职</div><div class="slogan">兼职 · 临时工 · 日结 · 找工作</div><div class="smallnote" style="color:#eaf2ff;margin-top:7px">体验原型｜岗位均为虚构演示，不提供真实招聘服务</div></div><div style="font-size:12px">📍 <span id="cityLabel">上海</span></div></div>
+    <div class="search"><span>⌕</span><input id="searchInput" placeholder="搜索兼职、日结、临时工…"></div>
+  </header>
+  <main class="content" id="view"></main>
+</div>
+<nav class="nav" id="nav">
+  <button data-page="home" class="active"><strong>⌂</strong>找工作</button>
+  <button data-page="saved"><strong>♡</strong>收藏</button>
+  <button data-page="publish"><strong>＋</strong>发布招聘</button>
+  <button data-page="admin"><strong>▤</strong>审核后台</button>
+  <button data-page="me"><strong>○</strong>我的</button>
+</nav>
+<div id="toast" class="toast hidden"></div>
+<script>
+const seed=[
+{id:'demo1',title:'仓库分拣员',company:'演示：安达物流园',pay:'180-220元/天',city:'上海·浦东新区',type:'日结',time:'08:00-18:00',people:'10人',desc:'仓库货物分拣、扫码、打包。此为虚构演示岗位，不是真实招聘信息。',status:'approved',tags:['包午餐','无需经验']},
+{id:'demo2',title:'餐饮店兼职服务员',company:'演示：巷口小馆',pay:'25-30元/小时',city:'上海·徐汇区',type:'小时工',time:'17:00-22:00',people:'5人',desc:'协助点单、上菜、收台。此为虚构演示岗位。',status:'approved',tags:['可兼职','工作餐']},
+{id:'demo3',title:'展会临时工作人员',company:'演示：星辰会展',pay:'200元/天',city:'上海·静安区',type:'临时工',time:'09:00-18:00',people:'8人',desc:'协助签到、引导和现场秩序维护。此为虚构演示岗位。',status:'pending',tags:['短期']},
+];
+let jobs=JSON.parse(localStorage.getItem('jj_jobs')||'null')||seed;
+let saved=JSON.parse(localStorage.getItem('jj_saved')||'[]');
+let page='home',filter='全部',selected=null,adminFilter='pending';
+const $=id=>document.getElementById(id);
+const save=()=>{localStorage.setItem('jj_jobs',JSON.stringify(jobs));localStorage.setItem('jj_saved',JSON.stringify(saved))};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2200)}
+function status(s){return s==='approved'?'<span class="status ok">审核通过</span>':s==='rejected'?'<span class="status no">审核拒绝</span>':s==='taken_down'?'<span class="status no">已下架</span>':'<span class="status">待审核</span>'}
+function card(j,admin=false){return `<article class="card"><div class="row"><div class="title">${esc(j.title)}</div><div class="pay">${esc(j.pay)}</div></div><div class="meta">${esc(j.company)} · ${esc(j.city)} · ${esc(j.type)}</div><div class="tags">${(j.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')} ${admin?status(j.status):''}</div><div class="row"><span class="muted">${esc(j.time)} · 招${esc(j.people||'若干人')}</span><div class="row" style="justify-content:flex-end"><button class="btn light small" onclick="${admin?`detailAdmin('${j.id}')`:`detail('${j.id}')`}">${admin?'审核详情':'查看详情'}</button>${admin?'':`<button class="btn light small" onclick="toggleSaved('${j.id}')">${saved.includes(j.id)?'取消收藏':'♡ 收藏'}</button>`}</div></div></article>`}
+function home(){let q=$('searchInput').value.trim().toLowerCase();let list=jobs.filter(j=>j.status==='approved'&&(filter==='全部'||j.type===filter)&&(!q||(j.title+j.company+j.city+j.type).toLowerCase().includes(q)));$('view').innerHTML=`<div class="quick">${[['💰','日结'],['🧰','临时工'],['⏰','小时工'],['📅','周末兼职']].map(([i,t])=>`<button onclick="setFilter('${t}')"><b>${i}</b>${t}</button>`).join('')}</div><div class="ad">广告位预留 · 当前没有接入广告，也不会产生广告收益</div><div class="section">附近热门工作</div><div class="chips">${['全部','日结','临时工','小时工','周末兼职','长期兼职'].map(x=>`<button class="chip ${filter===x?'active':''}" onclick="setFilter('${x}')">${x}</button>`).join('')}</div>${list.length?list.map(j=>card(j)).join(''):'<div class="empty">暂无符合条件的已审核岗位</div>'}<p class="smallnote">演示数据仅用于体验界面，不是真实招聘。正式版将根据实际定位和用户选择的城市展示岗位。</p>`}
+function setFilter(x){filter=x;home()}
+function detail(id){selected=jobs.find(j=>j.id===id);if(!selected)return;$('view').innerHTML=`<button class="back" onclick="go('home')">‹ 返回岗位列表</button><div class="panel"><div class="title" style="font-size:21px">${esc(selected.title)}</div><div class="pay" style="font-size:20px;margin:12px 0">${esc(selected.pay)}</div><div class="meta">${esc(selected.company)} · ${esc(selected.city)}</div><div class="tags"><span class="tag">${esc(selected.type)}</span>${(selected.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><label>工作时间</label><div>${esc(selected.time)}</div><label>招聘人数</label><div>${esc(selected.people||'面议')}</div><label>工作内容</label><div style="line-height:1.7">${esc(selected.desc)}</div><div class="ad" style="margin-top:18px">求职安全提醒：不要向陌生人转账或缴纳押金；确认工作内容、工时和工资结算方式，并保留沟通记录。</div><div class="row" style="margin-top:14px"><button class="btn light" onclick="toggleSaved('${selected.id}')">${saved.includes(selected.id)?'取消收藏':'♡ 收藏岗位'}</button><button class="btn" onclick="toast('演示版：报名功能尚未开放')">立即报名（演示）</button></div></div>`}
+function publish(){ $('view').innerHTML=`<div class="section">发布招聘（本机演示）</div><div class="panel"><p class="smallnote">此功能仅用于本机演示数据流程，不会上传到平台或被其他用户看到。提交后岗位状态默认为「待审核」。</p><form id="jobForm"><label>岗位名称 *</label><input name="title" required maxlength="120" placeholder="例如：仓库分拣员"><label>招聘方名称 *</label><input name="company" required maxlength="160" placeholder="公司或门店名称"><div class="formgrid"><div><label>薪资 *</label><input name="pay" required placeholder="200元/天"></div><div><label>城市/地区 *</label><input name="city" required value="上海·"></div></div><div class="formgrid"><div><label>岗位类型 *</label><select name="type"><option>日结</option><option>临时工</option><option>小时工</option><option>周末兼职</option><option>长期兼职</option></select></div><div><label>工作时间 *</label><input name="time" required placeholder="09:00-18:00"></div></div><label>招聘人数</label><input name="people" placeholder="例如：5人"><label>工作内容和要求 *</label><textarea name="desc" required placeholder="请写明工作内容、要求、工资结算方式等"></textarea><div class="ad">请勿发布虚假岗位、收费招聘或违法内容。正式上线后会增加招聘主体核验和平台审核。</div><button class="btn" style="width:100%">提交平台审核</button></form></div>`;$('jobForm').onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));jobs.unshift({...d,id:'job'+Date.now(),status:'pending',tags:['用户提交'],createdAt:new Date().toISOString()});save();toast('提交成功：已进入待审核队列');go('admin')}}
+function admin(){let list=jobs.filter(j=>j.status===adminFilter);$('view').innerHTML=`<div class="section">管理员审核中心（演示）</div><div class="statgrid"><div class="stat"><b>${jobs.filter(j=>j.status==='pending').length}</b><span>待审核</span></div><div class="stat"><b>${jobs.filter(j=>j.status==='approved').length}</b><span>已通过</span></div><div class="stat"><b>${jobs.filter(j=>j.status==='rejected').length}</b><span>已拒绝</span></div></div><div class="ad">本页面为本机演示审核台，没有真实管理员账号或服务器权限。正式版必须由服务端鉴权和记录审核日志。</div><div class="tabs">${[['pending','待审核'],['approved','已通过'],['rejected','已拒绝'],['taken_down','已下架']].map(([v,t])=>`<button class="${adminFilter===v?'active':''}" onclick="setAdminFilter('${v}')">${t}</button>`).join('')}</div>${list.length?list.map(j=>card(j,true)).join(''):'<div class="empty">这个分类暂时没有岗位</div>'}`}
+function setAdminFilter(x){adminFilter=x;admin()}
+function detailAdmin(id){let j=jobs.find(x=>x.id===id);$('view').innerHTML=`<button class="back" onclick="go('admin')">‹ 返回审核列表</button><div class="panel"><div class="row"><div class="title">${esc(j.title)}</div>${status(j.status)}</div><div class="pay" style="font-size:19px;margin:12px 0">${esc(j.pay)}</div><div class="meta">${esc(j.company)} · ${esc(j.city)}</div><label>岗位类型 / 时间 / 人数</label><div>${esc(j.type)} · ${esc(j.time)} · ${esc(j.people||'未填')}</div><label>工作内容</label><div style="line-height:1.7">${esc(j.desc)}</div>${j.reason?`<label>拒绝原因</label><div>${esc(j.reason)}</div>`:''}<div class="ad">审核检查：招聘主体是否真实；薪资、工时、地点是否清楚；是否存在押金、培训费、虚假高薪、违法工作或歧视性要求。</div>${j.status==='pending'?`<label>拒绝原因（拒绝时必填）</label><textarea id="reason" placeholder="请说明需要修改或拒绝的原因"></textarea><div class="row" style="margin-top:12px"><button class="btn" onclick="moderate('${j.id}','approved')">审核通过</button><button class="btn danger" onclick="moderate('${j.id}','rejected')">拒绝发布</button></div>`:j.status==='approved'?`<button class="btn danger" style="width:100%;margin-top:12px" onclick="moderate('${j.id}','taken_down')">下架岗位</button>`:''}</div>`}
+function moderate(id,s){let j=jobs.find(x=>x.id===id);let reason=$('reason')?.value.trim()||'';if(s==='rejected'&&!reason){toast('请填写拒绝原因');return}j.status=s;j.reason=reason;j.reviewedAt=new Date().toISOString();save();toast(s==='approved'?'审核通过，岗位已公开':'审核状态已更新');admin()}
+function toggleSaved(id){if(saved.includes(id)){saved=saved.filter(x=>x!==id);toast('已取消收藏')}else{saved.push(id);toast('已加入收藏')}save();render()}
+function savedPage(){let list=jobs.filter(j=>saved.includes(j.id)&&j.status==='approved');$('view').innerHTML=`<div class="section">我的收藏</div>${list.length?list.map(j=>card(j)).join(''):'<div class="empty">还没有收藏岗位。正式版本将支持账号同步收藏。</div>'}`}
+function me(){ $('view').innerHTML=`<div class="section">我的</div><div class="panel"><div class="title">欢迎使用今日兼职</div><p class="muted">当前为无需注册的本机体验版</p><div class="statgrid"><div class="stat"><b>${saved.length}</b><span>收藏岗位</span></div><div class="stat"><b>0</b><span>我的报名</span></div><div class="stat"><b>免费</b><span>使用模式</span></div></div></div><div class="panel"><div class="title">后续正式版功能</div><p class="meta">手机号登录 · 报名记录 · 在线沟通 · 招聘方认证 · 举报反馈 · 隐私设置</p></div><p class="smallnote">注意：当前审核台只是本机演示，不能对外真实审核或管理其他用户提交的数据。</p>`}
+function go(p){page=p;selected=null;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('searchInput').parentElement.classList.toggle('hidden',p!=='home');render()}
+function render(){if(page==='home')home();else if(page==='publish')publish();else if(page==='admin')admin();else if(page==='saved')savedPage();else me()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+$('searchInput').addEventListener('input',()=>{if(page==='home')home()});
+window.detail=detail;window.toggleSaved=toggleSaved;window.detailAdmin=detailAdmin;window.setFilter=setFilter;window.setAdminFilter=setAdminFilter;window.moderate=moderate;window.go=go;
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

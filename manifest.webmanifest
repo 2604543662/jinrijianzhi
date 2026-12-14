@@ -1,7 +1,7 @@
 {
   "name": "今日兼职",
   "short_name": "今日兼职",
-  "description": "今日兼职 V1.4 手机体验原型，岗位均为虚构演示数据",
+  "description": "今日兼职 V1.5 手机体验原型，岗位均为虚构演示数据",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

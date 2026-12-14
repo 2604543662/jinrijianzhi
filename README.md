@@ -35,25 +35,29 @@ V1.4 是 GitHub Pages 静态网页演示版。浏览器本地存储不等于云�
 
 ## V1.8 高德地图安全接入（分支：feature/amap-cloudflare-proxy）
 
-本分支已完成前端地图调用改造和 Cloudflare Worker 代理代码准备，尚未完成线上部署与真机验收。
+### 当前状态
+- 高德地图前端调用已改为高德 JS API 2.0，使用 PlaceSearch 和 Geocoder。
+- Cloudflare Worker `jinrijianzhi-amap-proxy` 已部署，线上地址：`https://jinrijianzhi-amap-proxy.zhongyanchao598.workers.dev`。
+- Worker 的高德安全密钥通过 Cloudflare Secret `AMAP_SECURITY_JS_CODE` 配置，不存放在 GitHub 仓库。
+- Worker 的 `ALLOWED_ORIGIN` 已配置为 `https://2604543662.github.io`。
+- 已通过 Worker 接口测试，高德服务返回 `status: "1"`、`info: "OK"`。这说明代理请求成功；具体地点搜索、地图显示和真机交互仍需在网页上验收。
+- 前端 `index.html` 已配置 Worker 地址。GitHub Pages 页面是否已部署最新分支代码，需以实际部署记录和网页测试为准。
 
-### 代码
-- `cloudflare-worker/amap-proxy.js`：Cloudflare Worker 代理。只允许地点搜索与地理编码相关路径；从 Worker Secret 读取安全密钥。
-- `index.html`：改用高德 JS API 2.0、PlaceSearch、Geocoder，并使用高德地图标记链接。
-- 前端 Web JS API Key 属于公开标识，仍应在高德控制台限制可用域名；安全密钥不得提交到仓库。
+### 相关代码
+- `cloudflare-worker/amap-proxy.js`：Cloudflare Worker 代理代码。
+- `index.html`：高德 JS API 2.0 地图、地点搜索和逆地理编码调用。
+- 前端 JS API Key 是公开标识；应在高德控制台限制可用域名。不要把 JS API 安全密钥、Worker Secret 或 Cloudflare API Token 提交到仓库。
 
-### 部署步骤
-1. 在 Cloudflare 控制台创建一个 Worker，将 `cloudflare-worker/amap-proxy.js` 的完整内容粘贴到 Worker 编辑器并部署。
-2. 在 Worker 的 Settings / Variables and Secrets 中新增 Secret：名称 `AMAP_SECURITY_JS_CODE`，值填写高德控制台的 JS API 安全密钥（不要发到聊天，也不要提交 GitHub）。
-3. 新增普通环境变量 `ALLOWED_ORIGIN`，值设为 `https://2604543662.github.io`。如果实际 Pages 使用其他域名，必须改成浏览器地址栏中的准确 Origin（只含协议和域名，不带路径）。
-4. 复制 Worker 的公开 HTTPS 地址。
-5. 在 `index.html` 中将 `AMAP_PROXY_URL` 的占位值替换为 Worker 地址，提交后再测试。
-6. 在高德控制台把 Web 端 JS API Key 的域名白名单限制为实际网页域名。
+### 已完成的部署配置
+1. Cloudflare Worker：`jinrijianzhi-amap-proxy` 已创建并部署。
+2. Worker Secret：`AMAP_SECURITY_JS_CODE` 已在 Cloudflare 控制台配置。
+3. Worker 普通变量：`ALLOWED_ORIGIN=https://2604543662.github.io`。
+4. 前端代理地址：`https://jinrijianzhi-amap-proxy.zhongyanchao598.workers.dev`。
 
-### 当前待配置项
-- Worker 尚未部署，`AMAP_PROXY_URL` 仍是占位值。
-- Worker Secret `AMAP_SECURITY_JS_CODE` 需要由项目所有者在 Cloudflare 控制台自行填写。
-- 必须确认 GitHub Pages 实际域名已加入高德 Key 的域名白名单和 Worker 的 `ALLOWED_ORIGIN`。
-- 完成部署后需要在 iPhone Safari 上验收：地图底图、地点搜索、地图点选、当前位置逆地理编码、保存地点和导航链接。
+### 后续验收
+- 确认 GitHub Pages 使用的分支和目录设置正确，并确认最新代码已部署。
+- 用 iPhone Safari 打开实际 GitHub Pages 网页，检查地图底图是否显示。
+- 依次测试地点关键词搜索、地图点选、当前位置定位、逆地理编码、保存地点和导航链接。
+- 若出现错误，记录浏览器页面提示和 Worker 响应状态；不要把任何 Secret 或完整密钥发到聊天中。
 
-**安全说明：** Worker 的来源校验主要限制浏览器跨域调用，并不能替代高德 Key 的域名白名单、配额监控或服务端风控。不要把 Worker Secret、Cloudflare API Token 或其他后台凭据写入前端或 Git 仓库。
+**测试边界：** 当前仍是纯前端本机演示，不含真实账号、云端同步、真实报名通知或服务端审核。Worker 的来源校验不等于完整身份认证或风控；上线前仍需检查高德 Key 域名白名单、配额和业务合规要求。
